@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Habit Tracker ✨</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- ─── HEADER ──────────────────────────────────────────────────────────────── -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-left">
+      <span class="logo-icon">🌸</span>
+      <div>
+        <h1 class="app-title">My Habits</h1>
+        <p class="app-subtitle">Track · Grow · Thrive</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="week-selector">
+        <button class="week-btn" id="prevWeek">‹</button>
+        <span class="week-label" id="weekLabel">Week —</span>
+        <button class="week-btn" id="nextWeek">›</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ─── MAIN ─────────────────────────────────────────────────────────────────── -->
+<main class="main">
+
+  <!-- STAT CARDS -->
+  <section class="stats-row">
+    <div class="stat-card green">
+      <div class="stat-icon">✅</div>
+      <div class="stat-info">
+        <span class="stat-num" id="statDone">0</span>
+        <span class="stat-label">Completed</span>
+      </div>
+    </div>
+    <div class="stat-card pink">
+      <div class="stat-icon">⏳</div>
+      <div class="stat-info">
+        <span class="stat-num" id="statPending">0</span>
+        <span class="stat-label">Pending</span>
+      </div>
+    </div>
+    <div class="stat-card purple">
+      <div class="stat-icon">📊</div>
+      <div class="stat-info">
+        <span class="stat-num" id="statPct">0%</span>
+        <span class="stat-label">This Week</span>
+      </div>
+    </div>
+    <div class="stat-card blue">
+      <div class="stat-icon">🔥</div>
+      <div class="stat-info">
+        <span class="stat-num" id="statStreak">—</span>
+        <span class="stat-label">Best Habit</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HABIT TABLE -->
+  <section class="table-section card">
+    <div class="section-header">
+      <h2 class="section-title">Weekly Habit Grid</h2>
+      <div class="legend">
+        <span class="legend-dot done"></span> Done
+        <span class="legend-dot pending"></span> Pending
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="habit-table" id="habitTable">
+        <thead>
+          <tr>
+            <th class="habit-col">Habit</th>
+            <th>Sat</th><th>Sun</th><th>Mon</th>
+            <th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th>
+            <th class="pct-col">%</th>
+          </tr>
+        </thead>
+        <tbody id="habitBody">
+          <!-- rows injected by script.js -->
+        </tbody>
+        <tfoot>
+          <tr class="progress-row">
+            <td class="footer-label">Day %</td>
+            <!-- day totals injected -->
+            <td id="dayPct0"></td><td id="dayPct1"></td><td id="dayPct2"></td>
+            <td id="dayPct3"></td><td id="dayPct4"></td><td id="dayPct5"></td>
+            <td id="dayPct6"></td>
+            <td></td>
+          </tr>
+          <tr class="count-row">
+            <td class="footer-label">Done</td>
+            <td id="dayDone0"></td><td id="dayDone1"></td><td id="dayDone2"></td>
+            <td id="dayDone3"></td><td id="dayDone4"></td><td id="dayDone5"></td>
+            <td id="dayDone6"></td>
+            <td></td>
+          </tr>
+          <tr class="count-row">
+            <td class="footer-label">Not Done</td>
+            <td id="dayNot0"></td><td id="dayNot1"></td><td id="dayNot2"></td>
+            <td id="dayNot3"></td><td id="dayNot4"></td><td id="dayNot5"></td>
+            <td id="dayNot6"></td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+  <!-- ANALYTICS ROW -->
+  <section class="analytics-row">
+
+    <!-- Doughnut chart -->
+    <div class="card chart-card">
+      <h2 class="section-title">Weekly Overview</h2>
+      <div class="chart-wrap">
+        <canvas id="donutChart"></canvas>
+        <div class="donut-center">
+          <span id="donutPct">0%</span>
+          <small>complete</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Insights -->
+    <div class="card insights-card">
+      <h2 class="section-title">Insights</h2>
+      <div class="insight-item">
+        <span class="insight-icon">🏆</span>
+        <div>
+          <div class="insight-label">Best Habit</div>
+          <div class="insight-val" id="insBest">—</div>
+        </div>
+      </div>
+      <div class="insight-item">
+        <span class="insight-icon">💪</span>
+        <div>
+          <div class="insight-label">Needs Work</div>
+          <div class="insight-val" id="insLag">—</div>
+        </div>
+      </div>
+      <div class="insight-item">
+        <span class="insight-icon">📈</span>
+        <div>
+          <div class="insight-label">Weekly Avg</div>
+          <div class="insight-val" id="insAvg">0%</div>
+        </div>
+      </div>
+      <div class="motivation-box" id="motivationBox">
+        <span id="motivationMsg">Keep going! Every checkbox counts. 🌟</span>
+      </div>
+    </div>
+
+    <!-- Bar chart per habit -->
+    <div class="card bar-card">
+      <h2 class="section-title">Habit Progress</h2>
+      <canvas id="barChart"></canvas>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- toast notification -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
